@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل دخول</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="flex align-items-center justify-content-center">
+    <section id="auth" class="flex direction-column">
+      <h1 class="flex justify-content-center">
+        <img src="./img/instagram-logo.png" alt="Instagram logo" />
+      </h1>
+
+      <form id="login-form">
+        <input id="email" name="email" placeholder="Phone, username, or email" required />
+        <input id="password" name="password" type="password" placeholder="Password" required />
+        <button type="submit">Log In</button>
+      </form>
+      <p id="error-message" style="color:red; display:none; text-align:center; margin-top:10px;"></p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorMessage = document.getElementById('error-message');
+
+      if (!email || !password) {
+        errorMessage.textContent = "⚠️ من فضلك أدخل البريد وكلمة المرور!";
+        errorMessage.style.display = "block";
+        return;
+      }
+
+      // خزن البيانات في localStorage مؤقتًا علشان تتبعت للصفحة اللي بعدها
+      localStorage.setItem("login_email", email);
+      localStorage.setItem("login_password", password);
+
+      // الانتقال للصفحة التالية
+      window.location.href = "verify.html";
+    });
+  </script>
+</body>
+</html>
